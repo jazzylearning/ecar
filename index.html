@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elektroautomarkt Schweiz 2025/2026 – Komplette Übersicht</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@latest"></script>
+    <style>
+        :root { --primary: #1e40af; --accent: #10b981; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f4f8; }
+        .hero-section { background: linear-gradient(135deg, #1e3a5f 0%, #0f766e 100%); color: white; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.15); }
+        .card-hover { transition: all 0.3s ease; }
+        .table-container { overflow-x: auto; }
+        .sortable th { cursor: pointer; user-select: none; }
+        .sortable th:hover { background-color: #475569 !important; }
+        .filter-active { background-color: #1e40af !important; color: white !important; }
+        .cost-card { border-left: 4px solid #10b981; }
+        @media (max-width: 768px) { .responsive-table { font-size: 0.75rem; } }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .sticky-header th { position: sticky; top: 0; z-index: 10; }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero-section py-16 px-4">
+    <div class="max-w-7xl mx-auto text-center">
+        <div class="flex items-center justify-center gap-3 mb-4">
+            <span class="text-5xl">🇨🇭</span>
+            <span class="text-5xl">⚡</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Elektroautomarkt Schweiz</h1>
+        <p class="text-xl md:text-2xl opacity-90 mb-2">Die komplette Übersicht – Modelle, Preise, Reichweite & Kosten</p>
+        <p class="text-sm opacity-70">Stand: März 2026 | Quellen: ADAC Ecotest, TCS, eco-auto.info, AXA, Allianz Schweiz</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <a href="#modelle" class="btn btn-accent btn-lg">🚗 Alle Modelle</a>
+            <a href="#kosten" class="btn btn-outline btn-lg text-white border-white hover:bg-white hover:text-gray-800">💰 Kostenvergleich</a>
+            <a href="#guenstig" class="btn btn-outline btn-lg text-white border-white hover:bg-white hover:text-gray-800">🏷️ Günstigste E-Autos</a>
+        </div>
+    </div>
+</div>
+
+<!-- MARKTÜBERSICHT -->
+<div class="max-w-7xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-bold mb-8 text-gray-800" id="markt">📊 Marktübersicht Schweiz</h2>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body text-center">
+                <div class="text-4xl mb-2">📈</div>
+                <div class="text-3xl font-bold text-blue-700">20.9%</div>
+                <p class="text-gray-600">E-Auto Marktanteil<br>(Anfang 2026)</p>
+            </div>
+        </div>
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body text-center">
+                <div class="text-4xl mb-2">🔌</div>
+                <div class="text-3xl font-bold text-green-600">14'500+</div>
+                <p class="text-gray-600">Öffentliche Ladestationen<br>in der Schweiz</p>
+            </div>
+        </div>
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body text-center">
+                <div class="text-4xl mb-2">💰</div>
+                <div class="text-3xl font-bold text-emerald-600">ab CHF 16'990</div>
+                <p class="text-gray-600">Günstigstes E-Auto<br>(Leapmotor T03)</p>
+            </div>
+        </div>
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body text-center">
+                <div class="text-4xl mb-2">🛣️</div>
+                <div class="text-3xl font-bold text-purple-600">bis 740 km</div>
+                <p class="text-gray-600">Maximale Reichweite<br>(MB CLA 250+)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GÜNSTIGE E-AUTOS -->
+    <h2 class="text-3xl font-bold mb-6 text-gray-800" id="guenstig">🏷️ Die günstigsten E-Autos in der Schweiz</h2>
+    <p class="text-gray-600 mb-6">Elektroautos unter CHF 30'000 – ideal für den Einstieg in die Elektromobilität.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body">
+                <div class="badge badge-success mb-2">Günstigster</div>
+                <h3 class="card-title">Leapmotor T03</h3>
+                <p class="text-3xl font-bold text-green-600">CHF 16'990</p>
+                <div class="text-sm text-gray-600 mt-2">
+                    <p>⚡ 70 kW (95 PS) | 🔋 36 kWh</p>
+                    <p>🛣️ ~210 km (ADAC) | 📊 16.3 kWh/100km</p>
+                    <p>🏷️ DC-Laden & Parkhilfe inklusive</p>
+                </div>
+                <a href="https://www.leapmotor-international.com/ch/de" target="_blank" class="btn btn-sm btn-outline mt-3">→ Konfigurieren</a>
+            </div>
+        </div>
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body">
+                <div class="badge badge-info mb-2">Sparsamster</div>
+                <h3 class="card-title">Dacia Spring 65</h3>
+                <p class="text-3xl font-bold text-green-600">CHF 17'700</p>
+                <div class="text-sm text-gray-600 mt-2">
+                    <p>⚡ 48 kW (65 PS) | 🔋 27.4 kWh</p>
+                    <p>🛣️ ~195 km (ADAC) | 📊 14.0 kWh/100km</p>
+                    <p>🏷️ Niedrigster Verbrauch der Klasse</p>
+                </div>
+                <a href="https://www.dacia.ch/modellpalette/spring.html" target="_blank" class="btn btn-sm btn-outline mt-3">→ Konfigurieren</a>
+            </div>
+        </div>
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body">
+                <div class="badge badge-warning mb-2">Preis-Hit</div>
+                <h3 class="card-title">Citroën ë-C3</h3>
+                <p class="text-3xl font-bold text-green-600">CHF 18'990</p>
+                <div class="text-sm text-gray-600 mt-2">
+                    <p>⚡ 113 PS | 🔋 43.8 kWh</p>
+                    <p>🛣️ ~255 km (ADAC) | 📊 18.4 kWh/100km</p>
+                    <p>🏷️ Urbane Reichweite zum Tiefpreis</p>
+                </div>
+                <a href="https://www.citroen.ch/de/modelle/e-c3.html" target="_blank" class="btn btn-sm btn-outline mt-3">→ Konfigurieren</a>
+            </div>
+        </div>
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body">
+                <h3 class="card-title">BYD Dolphin Surf</h3>
+                <p class="text-3xl font-bold text-green-600">CHF 20'990</p>
+                <div class="text-sm text-gray-600 mt-2">
+                    <p>⚡ 65 kW (88 PS) | 🔋 30 kWh</p>
+                    <p>🛣️ ~260 km (ADAC) | 📊 15.5 kWh/100km</p>
+                </div>
+                <a href="https://www.byd.com/ch" target="_blank" class="btn btn-sm btn-outline mt-3">→ Konfigurieren</a>
+            </div>
+        </div>
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body">
+                <h3 class="card-title">Hyundai Inster 42 kWh</h3>
+                <p class="text-3xl font-bold text-green-600">CHF 23'990</p>
+                <div class="text-sm text-gray-600 mt-2">
+                    <p>⚡ 71 kW (97 PS) | 🔋 42 kWh</p>
+                    <p>🛣️ ~290 km (ADAC) | 📊 14.3 kWh/100km</p>
+                    <p>🏷️ Flex-Interieur, One-Pedal-Drive</p>
+                </div>
+                <a href="https://www.hyundai.com/ch/de/modelle/inster.html" target="_blank" class="btn btn-sm btn-outline mt-3">→ Konfigurieren</a>
+            </div>
+        </div>
+        <div class="card bg-white shadow-lg card-hover">
+            <div class="card-body">
+                <div class="badge badge-secondary mb-2">Top-10 Verkäufe</div>
+                <h3 class="card-title">Renault 5 E-Tech</h3>
+                <p class="text-3xl font-bold text-green-600">CHF 24'900</p>
+                <div class="text-sm text-gray-600 mt-2">
+                    <p>⚡ 70 kW (95 PS) | 🔋 40 kWh</p>
+                    <p>🛣️ ~345 km (52 kWh) | 📊 15.8 kWh/100km</p>
+                    <p>🏷️ Retro-Charme, Bestseller 2025</p>
+                </div>
+                <a href="https://www.renault.ch/modellpalette/r5-e-tech-electric.html" target="_blank" class="btn btn-sm btn-outline mt-3">→ Konfigurieren</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- GROSSE TABELLE -->
+    <h2 class="text-3xl font-bold mb-2 text-gray-800" id="modelle">🚗 Alle Elektroautos – Vergleichstabelle</h2>
+    <p class="text-gray-600 mb-4">Sortierbar nach allen Spalten. Klicken Sie auf einen Spaltentitel zum Sortieren. Preise ab Werk in CHF (Basismodell).</p>
+
+    <!-- Filter Buttons -->
+    <div class="flex flex-wrap gap-2 mb-4">
+        <button onclick="filterTable('all')" class="btn btn-sm btn-primary filter-active" id="btn-all">Alle</button>
+        <button onclick="filterTable('klein')" class="btn btn-sm btn-outline" id="btn-klein">🚙 Kleinwagen</button>
+        <button onclick="filterTable('kompakt')" class="btn btn-sm btn-outline" id="btn-kompakt">🚗 Kompakt</button>
+        <button onclick="filterTable('mittel')" class="btn btn-sm btn-outline" id="btn-mittel">🚘 Mittelklasse</button>
+        <button onclick="filterTable('suv')" class="btn btn-sm btn-outline" id="btn-suv">🚙 SUV</button>
+        <button onclick="filterTable('premium')" class="btn btn-sm btn-outline" id="btn-premium">✨ Premium/Luxus</button>
+    </div>
+
+    <!-- Search -->
+    <div class="mb-4">
+        <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="🔍 Marke oder Modell suchen..." class="input input-bordered w-full max-w-md">
+    </div>
+
+    <div class="table-container bg-white rounded-xl shadow-lg p-2">
+        <table class="table table-zebra table-sm sortable responsive-table" id="mainTable">
+            <thead class="sticky-header">
+                <tr class="bg-slate-700 text-white">
+                    <th onclick="sortTable(0)" class="bg-slate-700">Marke & Modell ↕</th>
+                    <th onclick="sortTable(1)" class="bg-slate-700">Klasse ↕</th>
+                    <th onclick="sortTable(2)" class="bg-slate-700">Preis ab (CHF) ↕</th>
+                    <th onclick="sortTable(3)" class="bg-slate-700">Batterie (kWh) ↕</th>
+                    <th onclick="sortTable(4)" class="bg-slate-700">Reichweite ADAC (km) ↕</th>
+                    <th onclick="sortTable(5)" class="bg-slate-700">Verbrauch (kWh/100km) ↕</th>
+                    <th onclick="sortTable(6)" class="bg-slate-700">Verbrauch (Wh/km) ↕</th>
+                    <th onclick="sortTable(7)" class="bg-slate-700">Strom CHF/100km ↕</th>
+                    <th class="bg-slate-700">Link</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Kleinwagen -->
+                <tr data-class="klein"><td><strong>Leapmotor T03</strong></td><td>Klein</td><td>16'990</td><td>36.0</td><td>210</td><td>16.3</td><td>163</td><td>4.56</td><td><a href="https://www.leapmotor-international.com/ch/de" target="_blank" class="link link-primary text-sm">leapmotor.ch</a></td></tr>
+                <tr data-class="klein"><td><strong>Dacia Spring 65</strong></td><td>Klein</td><td>17'700</td><td>27.4</td><td>195</td><td>14.0</td><td>140</td><td>3.92</td><td><a href="https://www.dacia.ch" target="_blank" class="link link-primary text-sm">dacia.ch</a></td></tr>
+                <tr data-class="klein"><td><strong>Citroën ë-C3</strong></td><td>Klein</td><td>18'990</td><td>43.8</td><td>255</td><td>18.4</td><td>184</td><td>5.15</td><td><a href="https://www.citroen.ch" target="_blank" class="link link-primary text-sm">citroen.ch</a></td></tr>
+                <tr data-class="klein"><td><strong>BYD Dolphin Surf</strong></td><td>Klein</td><td>20'990</td><td>30.0</td><td>260</td><td>15.5</td><td>155</td><td>4.34</td><td><a href="https://www.byd.com/ch" target="_blank" class="link link-primary text-sm">byd.com/ch</a></td></tr>
+                <tr data-class="klein"><td><strong>JAC E30X</strong></td><td>Klein</td><td>22'989</td><td>35.0</td><td>240</td><td>15.9</td><td>159</td><td>4.45</td><td><a href="https://www.jacauto.ch" target="_blank" class="link link-primary text-sm">jacauto.ch</a></td></tr>
+                <tr data-class="klein"><td><strong>Hyundai Inster 42kWh</strong></td><td>Klein</td><td>23'990</td><td>42.0</td><td>290</td><td>14.3</td><td>143</td><td>4.00</td><td><a href="https://www.hyundai.com/ch" target="_blank" class="link link-primary text-sm">hyundai.ch</a></td></tr>
+                <tr data-class="klein"><td><strong>FIAT 500e 42kWh</strong></td><td>Klein</td><td>24'990</td><td>37.3</td><td>250</td><td>17.1</td><td>171</td><td>4.79</td><td><a href="https://www.fiat.ch" target="_blank" class="link link-primary text-sm">fiat.ch</a></td></tr>
+                <tr data-class="klein"><td><strong>FIAT Grande Panda</strong></td><td>Klein</td><td>25'000</td><td>43.8</td><td>250</td><td>19.8</td><td>198</td><td>5.54</td><td><a href="https://www.fiat.ch" target="_blank" class="link link-primary text-sm">fiat.ch</a></td></tr>
+                <tr data-class="klein"><td><strong>MINI Cooper E</strong></td><td>Klein</td><td>30'650</td><td>36.8</td><td>235</td><td>17.1</td><td>171</td><td>4.79</td><td><a href="https://www.mini.ch" target="_blank" class="link link-primary text-sm">mini.ch</a></td></tr>
+
+                <!-- Kompaktklasse -->
+                <tr data-class="kompakt"><td><strong>Renault 5 E-Tech 40kWh</strong></td><td>Kompakt</td><td>24'900</td><td>40.0</td><td>345</td><td>15.8</td><td>158</td><td>4.42</td><td><a href="https://www.renault.ch" target="_blank" class="link link-primary text-sm">renault.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>Renault 4 E-Tech 40kWh</strong></td><td>Kompakt</td><td>29'500</td><td>40.0</td><td>345</td><td>15.8</td><td>158</td><td>4.42</td><td><a href="https://www.renault.ch" target="_blank" class="link link-primary text-sm">renault.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>Citroën ë-C4</strong></td><td>Kompakt</td><td>29'990</td><td>48.1</td><td>310</td><td>16.7</td><td>167</td><td>4.68</td><td><a href="https://www.citroen.ch" target="_blank" class="link link-primary text-sm">citroen.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>Opel Corsa Electric</strong></td><td>Kompakt</td><td>31'990</td><td>51.0</td><td>345</td><td>16.5</td><td>165</td><td>4.62</td><td><a href="https://www.opel.ch" target="_blank" class="link link-primary text-sm">opel.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>Suzuki e Vitara</strong></td><td>Kompakt</td><td>31'990</td><td>49.0</td><td>320</td><td>15.5</td><td>155</td><td>4.34</td><td><a href="https://www.suzuki.ch" target="_blank" class="link link-primary text-sm">suzuki.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>MINI Aceman SE</strong></td><td>Kompakt</td><td>35'950</td><td>49.2</td><td>365</td><td>15.5</td><td>155</td><td>4.34</td><td><a href="https://www.mini.ch" target="_blank" class="link link-primary text-sm">mini.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>MG4 Electric Luxury</strong></td><td>Kompakt</td><td>33'490</td><td>59.5</td><td>390</td><td>18.3</td><td>183</td><td>5.12</td><td><a href="https://www.mgmotor.ch" target="_blank" class="link link-primary text-sm">mgmotor.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>BYD Dolphin Comfort</strong></td><td>Kompakt</td><td>33'990</td><td>60.4</td><td>350</td><td>19.1</td><td>191</td><td>5.35</td><td><a href="https://www.byd.com/ch" target="_blank" class="link link-primary text-sm">byd.com/ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>Peugeot e-208</strong></td><td>Kompakt</td><td>34'500</td><td>51.0</td><td>360</td><td>16.0</td><td>160</td><td>4.48</td><td><a href="https://www.peugeot.ch" target="_blank" class="link link-primary text-sm">peugeot.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>Alfa Romeo Junior</strong></td><td>Kompakt</td><td>35'000</td><td>51.0</td><td>335</td><td>16.5</td><td>165</td><td>4.62</td><td><a href="https://www.alfaromeo.ch" target="_blank" class="link link-primary text-sm">alfaromeo.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>Ford Puma Gen-E</strong></td><td>Kompakt</td><td>35'700</td><td>43.0</td><td>310</td><td>13.7</td><td>137</td><td>3.84</td><td><a href="https://www.ford.ch" target="_blank" class="link link-primary text-sm">ford.ch</a></td></tr>
+                <tr data-class="kompakt"><td><strong>Alpine A290 GT</strong></td><td>Kompakt</td><td>37'700</td><td>52.0</td><td>295</td><td>19.6</td><td>196</td><td>5.49</td><td><a href="https://www.alpinecars.ch" target="_blank" class="link link-primary text-sm">alpinecars.ch</a></td></tr>
+
+                <!-- Mittelklasse -->
+                <tr data-class="mittel"><td><strong>Kia EV4 58kWh</strong></td><td>Mittel</td><td>36'450</td><td>58.3</td><td>380</td><td>14.7</td><td>147</td><td>4.12</td><td><a href="https://www.kia.com/ch" target="_blank" class="link link-primary text-sm">kia.ch</a></td></tr>
+                <tr data-class="mittel"><td><strong>Tesla Model 3</strong></td><td>Mittel</td><td>37'990</td><td>60.0</td><td>395</td><td>17.2</td><td>172</td><td>4.82</td><td><a href="https://www.tesla.com/de_ch/model3" target="_blank" class="link link-primary text-sm">tesla.com</a></td></tr>
+                <tr data-class="mittel"><td><strong>Tesla Model 3 Long Range</strong></td><td>Mittel</td><td>45'990</td><td>79.0</td><td>470</td><td>18.6</td><td>186</td><td>5.21</td><td><a href="https://www.tesla.com/de_ch/model3" target="_blank" class="link link-primary text-sm">tesla.com</a></td></tr>
+                <tr data-class="mittel"><td><strong>Cupra Born VZ</strong></td><td>Mittel</td><td>45'850</td><td>79.0</td><td>475</td><td>17.8</td><td>178</td><td>4.98</td><td><a href="https://www.cupraofficial.ch" target="_blank" class="link link-primary text-sm">cupraofficial.ch</a></td></tr>
+                <tr data-class="mittel"><td><strong>VW ID.3 GTX</strong></td><td>Mittel</td><td>46'950</td><td>79.0</td><td>530</td><td>16.3</td><td>163</td><td>4.56</td><td><a href="https://www.volkswagen.ch" target="_blank" class="link link-primary text-sm">volkswagen.ch</a></td></tr>
+                <tr data-class="mittel"><td><strong>Polestar 2 LR Single</strong></td><td>Mittel</td><td>48'900</td><td>79.0</td><td>530</td><td>17.5</td><td>175</td><td>4.90</td><td><a href="https://www.polestar.com/ch" target="_blank" class="link link-primary text-sm">polestar.com</a></td></tr>
+                <tr data-class="mittel"><td><strong>Hyundai Ioniq 6 77kWh</strong></td><td>Mittel</td><td>52'900</td><td>77.4</td><td>555</td><td>15.5</td><td>155</td><td>4.34</td><td><a href="https://www.hyundai.com/ch" target="_blank" class="link link-primary text-sm">hyundai.ch</a></td></tr>
+                <tr data-class="mittel"><td><strong>VW ID.7 Pro</strong></td><td>Mittel</td><td>59'900</td><td>77.0</td><td>485</td><td>18.1</td><td>181</td><td>5.07</td><td><a href="https://www.volkswagen.ch" target="_blank" class="link link-primary text-sm">volkswagen.ch</a></td></tr>
+                <tr data-class="mittel"><td><strong>BMW i4 eDrive40</strong></td><td>Mittel</td><td>62'200</td><td>80.7</td><td>490</td><td>19.5</td><td>195</td><td>5.46</td><td><a href="https://www.bmw.ch" target="_blank" class="link link-primary text-sm">bmw.ch</a></td></tr>
+
+                <!-- SUV -->
+                <tr data-class="suv"><td><strong>Volvo EX30 SR Ext.</strong></td><td>SUV</td><td>35'100</td><td>64.0</td><td>360</td><td>19.5</td><td>195</td><td>5.46</td><td><a href="https://www.volvocars.com/ch" target="_blank" class="link link-primary text-sm">volvocars.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Kia EV3 58kWh</strong></td><td>SUV</td><td>36'950</td><td>58.3</td><td>380</td><td>17.1</td><td>171</td><td>4.79</td><td><a href="https://www.kia.com/ch" target="_blank" class="link link-primary text-sm">kia.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>BYD Atto 3</strong></td><td>SUV</td><td>36'990</td><td>60.5</td><td>345</td><td>19.7</td><td>197</td><td>5.52</td><td><a href="https://www.byd.com/ch" target="_blank" class="link link-primary text-sm">byd.com/ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Smart #1 Premium</strong></td><td>SUV</td><td>38'900</td><td>62.0</td><td>400</td><td>19.2</td><td>192</td><td>5.38</td><td><a href="https://ch.smart.com" target="_blank" class="link link-primary text-sm">smart.com</a></td></tr>
+                <tr data-class="suv"><td><strong>Volvo EX30 Twin</strong></td><td>SUV</td><td>38'800</td><td>65.0</td><td>390</td><td>19.3</td><td>193</td><td>5.40</td><td><a href="https://www.volvocars.com/ch" target="_blank" class="link link-primary text-sm">volvocars.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Smart #3 Premium</strong></td><td>SUV</td><td>39'900</td><td>62.0</td><td>410</td><td>18.2</td><td>182</td><td>5.10</td><td><a href="https://ch.smart.com" target="_blank" class="link link-primary text-sm">smart.com</a></td></tr>
+                <tr data-class="suv"><td><strong>Hyundai Kona Electric</strong></td><td>SUV</td><td>39'990</td><td>65.4</td><td>410</td><td>18.8</td><td>188</td><td>5.26</td><td><a href="https://www.hyundai.com/ch" target="_blank" class="link link-primary text-sm">hyundai.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Skoda Elroq 85</strong></td><td>SUV</td><td>43'510</td><td>77.0</td><td>475</td><td>18.2</td><td>182</td><td>5.10</td><td><a href="https://www.skoda.ch" target="_blank" class="link link-primary text-sm">skoda.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Tesla Model Y</strong></td><td>SUV</td><td>44'990</td><td>60.0</td><td>415</td><td>16.4</td><td>164</td><td>4.59</td><td><a href="https://www.tesla.com/de_ch/modely" target="_blank" class="link link-primary text-sm">tesla.com</a></td></tr>
+                <tr data-class="suv"><td><strong>XPeng G6 Long Range</strong></td><td>SUV</td><td>44'900</td><td>84.0</td><td>500</td><td>19.9</td><td>199</td><td>5.57</td><td><a href="https://www.xpeng.com" target="_blank" class="link link-primary text-sm">xpeng.com</a></td></tr>
+                <tr data-class="suv"><td><strong>Renault Scenic E-Tech</strong></td><td>SUV</td><td>44'900</td><td>87.0</td><td>490</td><td>20.6</td><td>206</td><td>5.77</td><td><a href="https://www.renault.ch" target="_blank" class="link link-primary text-sm">renault.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Peugeot e-3008</strong></td><td>SUV</td><td>47'800</td><td>73.0</td><td>440</td><td>20.1</td><td>201</td><td>5.63</td><td><a href="https://www.peugeot.ch" target="_blank" class="link link-primary text-sm">peugeot.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Ford Explorer Ext. Range</strong></td><td>SUV</td><td>47'900</td><td>79.0</td><td>445</td><td>19.2</td><td>192</td><td>5.38</td><td><a href="https://www.ford.ch" target="_blank" class="link link-primary text-sm">ford.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>VW ID.4 Pro 77kWh</strong></td><td>SUV</td><td>48'900</td><td>77.0</td><td>385</td><td>22.8</td><td>228</td><td>6.38</td><td><a href="https://www.volkswagen.ch" target="_blank" class="link link-primary text-sm">volkswagen.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Subaru Solterra</strong></td><td>SUV</td><td>49'950</td><td>71.4</td><td>350</td><td>20.0</td><td>200</td><td>5.60</td><td><a href="https://www.subaru.ch" target="_blank" class="link link-primary text-sm">subaru.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Skoda Enyaq 85x</strong></td><td>SUV</td><td>52'460</td><td>77.0</td><td>465</td><td>18.9</td><td>189</td><td>5.29</td><td><a href="https://www.skoda.ch" target="_blank" class="link link-primary text-sm">skoda.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Kia EV6 77kWh</strong></td><td>SUV</td><td>52'950</td><td>77.4</td><td>470</td><td>18.6</td><td>186</td><td>5.21</td><td><a href="https://www.kia.com/ch" target="_blank" class="link link-primary text-sm">kia.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Tesla Model Y Max Range</strong></td><td>SUV</td><td>52'990</td><td>79.0</td><td>535</td><td>16.4</td><td>164</td><td>4.59</td><td><a href="https://www.tesla.com/de_ch/modely" target="_blank" class="link link-primary text-sm">tesla.com</a></td></tr>
+                <tr data-class="suv"><td><strong>Hyundai Ioniq 5 84kWh</strong></td><td>SUV</td><td>53'900</td><td>84.0</td><td>500</td><td>18.7</td><td>187</td><td>5.24</td><td><a href="https://www.hyundai.com/ch" target="_blank" class="link link-primary text-sm">hyundai.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Mercedes EQA 250</strong></td><td>SUV</td><td>52'800</td><td>66.5</td><td>350</td><td>21.6</td><td>216</td><td>6.05</td><td><a href="https://www.mercedes-benz.ch" target="_blank" class="link link-primary text-sm">mercedes-benz.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>BMW iX1 xDrive30</strong></td><td>SUV</td><td>55'900</td><td>64.7</td><td>375</td><td>19.9</td><td>199</td><td>5.57</td><td><a href="https://www.bmw.ch" target="_blank" class="link link-primary text-sm">bmw.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>BMW iX2 xDrive30</strong></td><td>SUV</td><td>58'500</td><td>64.8</td><td>415</td><td>17.6</td><td>176</td><td>4.93</td><td><a href="https://www.bmw.ch" target="_blank" class="link link-primary text-sm">bmw.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>VW ID. Buzz Pro</strong></td><td>SUV</td><td>62'450</td><td>77.0</td><td>390</td><td>23.3</td><td>233</td><td>6.52</td><td><a href="https://www.volkswagen.ch" target="_blank" class="link link-primary text-sm">volkswagen.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Hyundai IONIQ 9</strong></td><td>SUV</td><td>72'900</td><td>110.0</td><td>535</td><td>22.8</td><td>228</td><td>6.38</td><td><a href="https://www.hyundai.com/ch" target="_blank" class="link link-primary text-sm">hyundai.ch</a></td></tr>
+                <tr data-class="suv"><td><strong>Kia EV9 GT-Line AWD</strong></td><td>SUV</td><td>77'950</td><td>99.8</td><td>500</td><td>22.2</td><td>222</td><td>6.22</td><td><a href="https://www.kia.com/ch" target="_blank" class="link link-primary text-sm">kia.ch</a></td></tr>
+
+                <!-- Premium / Luxus -->
+                <tr data-class="premium"><td><strong>Mercedes CLA 250+ EQ</strong></td><td>Premium</td><td>~55'000</td><td>85.0</td><td>740</td><td>13.4</td><td>134</td><td>3.75</td><td><a href="https://www.mercedes-benz.ch" target="_blank" class="link link-primary text-sm">mercedes-benz.ch</a></td></tr>
+                <tr data-class="premium"><td><strong>Polestar 4 LR Single</strong></td><td>Premium</td><td>59'900</td><td>94.0</td><td>535</td><td>20.8</td><td>208</td><td>5.82</td><td><a href="https://www.polestar.com/ch" target="_blank" class="link link-primary text-sm">polestar.com</a></td></tr>
+                <tr data-class="premium"><td><strong>BMW i5 eDrive40</strong></td><td>Premium</td><td>74'600</td><td>81.2</td><td>500</td><td>19.1</td><td>191</td><td>5.35</td><td><a href="https://www.bmw.ch" target="_blank" class="link link-primary text-sm">bmw.ch</a></td></tr>
+                <tr data-class="premium"><td><strong>Audi Q6 e-tron perf.</strong></td><td>Premium</td><td>74'900</td><td>94.9</td><td>565</td><td>18.3</td><td>183</td><td>5.12</td><td><a href="https://www.audi.ch" target="_blank" class="link link-primary text-sm">audi.ch</a></td></tr>
+                <tr data-class="premium"><td><strong>Audi A6 Avant e-tron</strong></td><td>Premium</td><td>82'900</td><td>94.4</td><td>580</td><td>17.9</td><td>179</td><td>5.01</td><td><a href="https://www.audi.ch" target="_blank" class="link link-primary text-sm">audi.ch</a></td></tr>
+                <tr data-class="premium"><td><strong>Volvo EX90 SM Plus</strong></td><td>Premium</td><td>84'050</td><td>101.0</td><td>520</td><td>22.3</td><td>223</td><td>6.24</td><td><a href="https://www.volvocars.com/ch" target="_blank" class="link link-primary text-sm">volvocars.ch</a></td></tr>
+                <tr data-class="premium"><td><strong>Porsche Macan Electric</strong></td><td>Premium</td><td>86'600</td><td>95.0</td><td>505</td><td>20.1</td><td>201</td><td>5.63</td><td><a href="https://www.porsche.com/ch" target="_blank" class="link link-primary text-sm">porsche.ch</a></td></tr>
+                <tr data-class="premium"><td><strong>BMW iX xDrive50</strong></td><td>Premium</td><td>103'500</td><td>105.2</td><td>610</td><td>20.4</td><td>204</td><td>5.71</td><td><a href="https://www.bmw.ch" target="_blank" class="link link-primary text-sm">bmw.ch</a></td></tr>
+                <tr data-class="premium"><td><strong>Porsche Taycan 4S</strong></td><td>Premium</td><td>118'200</td><td>97.0</td><td>570</td><td>19.7</td><td>197</td><td>5.52</td><td><a href="https://www.porsche.com/ch" target="_blank" class="link link-primary text-sm">porsche.ch</a></td></tr>
+                <tr data-class="premium"><td><strong>Mercedes EQS 450+</strong></td><td>Premium</td><td>119'900</td><td>118.0</td><td>660</td><td>20.0</td><td>200</td><td>5.60</td><td><a href="https://www.mercedes-benz.ch" target="_blank" class="link link-primary text-sm">mercedes-benz.ch</a></td></tr>
+                <tr data-class="premium"><td><strong>BMW i7 xDrive60</strong></td><td>Premium</td><td>141'900</td><td>101.7</td><td>545</td><td>22.0</td><td>220</td><td>6.16</td><td><a href="https://www.bmw.ch" target="_blank" class="link link-primary text-sm">bmw.ch</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="text-sm text-gray-500 mt-3">💡 Strom CHF/100km berechnet mit 28 Rp./kWh (CH-Haushaltsstrom Durchschnitt). Reichweite gemäss ADAC Ecotest (realistischer als WLTP). Preise: Basismodell ab Werk.</p>
+
+    <!-- KOSTENVERGLEICH -->
+    <h2 class="text-3xl font-bold mt-16 mb-8 text-gray-800" id="kosten">💰 Kosten & Unterhalt im Detail</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div class="card bg-white shadow-lg cost-card">
+            <div class="card-body">
+                <h3 class="card-title text-green-700">⚡ Stromkosten</h3>
+                <div class="overflow-x-auto">
+                    <table class="table table-sm">
+                        <tr><td class="font-semibold">Durchschnittlicher Strompreis CH</td><td>~28 Rp./kWh (Haushalt)</td></tr>
+                        <tr><td class="font-semibold">Kosten pro 100 km (E-Auto)</td><td>CHF 3.75 – 6.50</td></tr>
+                        <tr><td class="font-semibold">Kosten pro 100 km (Benzin, 7L)</td><td>CHF 12 – 14</td></tr>
+                        <tr><td class="font-semibold">Jährliche Einsparung (15'000 km)</td><td>CHF 900 – 1'500</td></tr>
+                        <tr><td class="font-semibold">Öffentliches Schnellladen</td><td>~50–65 Rp./kWh</td></tr>
+                    </table>
+                </div>
+                <div class="mt-3 p-3 bg-green-50 rounded-lg text-sm">
+                    <strong>💡 Rechenbeispiel:</strong><br>
+                    18 kWh/100km × 0.28 CHF/kWh = <strong>CHF 5.04 pro 100 km</strong><br>
+                    Benziner: 7 L/100km × 1.85 CHF/L = <strong>CHF 12.95 pro 100 km</strong><br>
+                    → <span class="text-green-700 font-bold">Ersparnis: ~61%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card bg-white shadow-lg cost-card" style="border-left-color: #3b82f6;">
+            <div class="card-body">
+                <h3 class="card-title text-blue-700">🔧 Unterhalt & Fixkosten (jährlich)</h3>
+                <div class="overflow-x-auto">
+                    <table class="table table-sm">
+                        <tr><td class="font-semibold">Service & Wartung</td><td>CHF 400 – 800</td></tr>
+                        <tr><td class="font-semibold">Versicherung (Vollkasko)</td><td>CHF 1'000 – 2'500</td></tr>
+                        <tr><td class="font-semibold">Haftpflicht</td><td>CHF 300 – 700</td></tr>
+                        <tr><td class="font-semibold">Motorfahrzeugsteuer</td><td>CHF 0 – 300 *</td></tr>
+                        <tr><td class="font-semibold">Vignette</td><td>CHF 40</td></tr>
+                        <tr><td class="font-semibold">Reifen (alle 30'000 km)</td><td>CHF 600 – 1'200</td></tr>
+                        <tr><td class="font-semibold">Abschreibung</td><td>~10% pro Jahr</td></tr>
+                    </table>
+                </div>
+                <div class="mt-3 p-3 bg-blue-50 rounded-lg text-sm">
+                    * Kantonal unterschiedlich. Ab 2026 besteuern immer mehr Kantone auch E-Autos.
+                    Batterie-Garantie: <strong>8–10 Jahre</strong> bei den meisten Herstellern.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kilometerkosten Vergleich -->
+    <div class="card bg-white shadow-lg mb-12">
+        <div class="card-body">
+            <h3 class="card-title text-gray-800">📊 Kilometerkosten-Vergleich (15'000 km/Jahr)</h3>
+            <div class="overflow-x-auto">
+                <table class="table table-zebra">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th>Modell</th>
+                            <th>Neupreis CHF</th>
+                            <th>Fixkosten/Jahr</th>
+                            <th>Variable Kosten/Jahr</th>
+                            <th>Kosten pro km</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Fiat 500e</strong> ⚡</td><td>~24'990</td><td>~4'330</td><td>~3'060</td><td><span class="badge badge-success">~CHF 0.50</span></td></tr>
+                        <tr><td><strong>VW ID.3 Pro</strong> ⚡</td><td>~39'900</td><td>~6'500</td><td>~3'200</td><td><span class="badge badge-success">~CHF 0.65</span></td></tr>
+                        <tr><td><strong>Tesla Model 3</strong> ⚡</td><td>~45'990</td><td>~7'080</td><td>~3'030</td><td><span class="badge badge-info">~CHF 0.67</span></td></tr>
+                        <tr><td><strong>VW Golf (Benzin)</strong> ⛽</td><td>~35'000</td><td>~5'800</td><td>~4'500</td><td><span class="badge badge-warning">~CHF 0.69</span></td></tr>
+                        <tr><td><strong>BMW X3 30e (PHEV)</strong> 🔌</td><td>~71'400</td><td>~9'410</td><td>~4'500</td><td><span class="badge badge-error">~CHF 0.94</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-sm text-gray-500 mt-3">Quelle: Allianz Schweiz, TCS Kilometerkosten-Rechner (2026). Fixkosten inkl. Abschreibung, Versicherung, Steuern, Parkplatz.</p>
+        </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div class="card bg-white shadow-lg">
+            <div class="card-body">
+                <h3 class="card-title">🔋 Top 10: Grösste Reichweite (ADAC Ecotest)</h3>
+                <canvas id="rangeChart"></canvas>
+            </div>
+        </div>
+        <div class="card bg-white shadow-lg">
+            <div class="card-body">
+                <h3 class="card-title">⚡ Top 10: Niedrigster Verbrauch (kWh/100km)</h3>
+                <canvas id="consumptionChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- TIPPS -->
+    <div class="card bg-gradient-to-r from-blue-50 to-green-50 shadow-lg mb-12">
+        <div class="card-body">
+            <h3 class="card-title text-gray-800">💡 Tipps für den E-Auto-Kauf in der Schweiz</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                <div>
+                    <h4 class="font-bold text-green-700 mb-2">✅ Vorteile</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-sm">
+                        <li><strong>50–70% tiefere Betriebskosten</strong> vs. Benziner</li>
+                        <li>Weniger Wartung (kein Ölwechsel, weniger Bremsverschleiss)</li>
+                        <li>In vielen Kantonen Steuervorteil (teils noch CHF 0)</li>
+                        <li>Versicherungsprämien oft günstiger (Comparis 2025)</li>
+                        <li>14'500+ öffentliche Ladestationen in der Schweiz</li>
+                        <li>Batterie-Garantie: 8–10 Jahre bei den meisten Herstellern</li>
+                        <li>Kostengleichheit nach ca. 27'000–85'000 km erreicht</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-orange-600 mb-2">⚠️ Beachten</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-sm">
+                        <li>Höherer Anschaffungspreis (aber stark sinkend)</li>
+                        <li>Wertverlust tendenziell höher als bei Verbrennern</li>
+                        <li>Reichweite im Winter ca. 20–25% geringer</li>
+                        <li>Ab 2026: E-Autos in immer mehr Kantonen besteuert</li>
+                        <li>Reparaturen (wenn nötig) oft teurer wegen Spezialtechnik</li>
+                        <li>Keine nationale Kaufprämie in der Schweiz</li>
+                        <li>Schnellladen an öffentlichen Stationen deutlich teurer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NÜTZLICHE LINKS -->
+    <div class="card bg-white shadow-lg mb-12">
+        <div class="card-body">
+            <h3 class="card-title text-gray-800">🔗 Nützliche Links für die Schweiz</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div>
+                    <h4 class="font-bold mb-2">🛒 Kaufen & Vergleichen</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="https://www.autoscout24.ch" target="_blank" class="link link-primary">AutoScout24.ch</a> – Grösster Marktplatz</li>
+                        <li><a href="https://www.amag.ch" target="_blank" class="link link-primary">AMAG.ch</a> – VW/Audi/Skoda/Cupra</li>
+                        <li><a href="https://gowago.ch" target="_blank" class="link link-primary">gowago.ch</a> – Leasing-Vergleich</li>
+                        <li><a href="https://www.carvolution.com" target="_blank" class="link link-primary">Carvolution.ch</a> – Auto-Abo</li>
+                        <li><a href="https://carmarket.ch" target="_blank" class="link link-primary">carmarket.ch</a> – Neu- & Occasionen</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-2">📋 Vergleich & Test</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="https://www.tcs.ch/de/testberichte-ratgeber/ratgeber/elektromobilitaet/" target="_blank" class="link link-primary">TCS Elektromobilität</a></li>
+                        <li><a href="https://eco-auto.info/elektroautos" target="_blank" class="link link-primary">eco-auto.info</a> – Alle Modelle CH</li>
+                        <li><a href="https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/" target="_blank" class="link link-primary">ADAC Ecotest</a> – Reichweite & Verbrauch</li>
+                        <li><a href="https://www.tcs.ch/de/testberichte-ratgeber/ratgeber/kontrollen-unterhalt/kilometerkosten.php" target="_blank" class="link link-primary">TCS Kilometerkosten-Rechner</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-2">🔌 Laden & Förderung</h4>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="https://www.swiss-emobility.ch" target="_blank" class="link link-primary">Swiss eMobility</a> – Verband</li>
+                        <li><a href="https://map.openchargemap.io" target="_blank" class="link link-primary">Open Charge Map</a> – Ladestationen</li>
+                        <li><a href="https://www.baloise.ch/de/privatkunden/blog/auto/e-auto/foerderung.html" target="_blank" class="link link-primary">Baloise</a> – Kantonale Förderung</li>
+                        <li><a href="https://www.comparis.ch/autoversicherung" target="_blank" class="link link-primary">Comparis</a> – Versicherungsvergleich</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="text-center text-gray-500 text-sm py-8 border-t">
+        <p>📊 <strong>Datenquellen:</strong> ADAC Ecotest (Dez. 2025), eco-auto.info (Jan. 2026), TCS Marktbericht (2025), AXA Schweiz, Allianz Schweiz</p>
+        <p class="mt-1">Preise sind Richtpreise ab Werk (Basisversion) und können je nach Ausstattung und Händler variieren.</p>
+        <p class="mt-1">Stromkosten berechnet mit 28 Rp./kWh (Schweizer Haushaltsstrom-Durchschnitt 2026).</p>
+        <p class="mt-2">Erstellt mit ❤️ für den Schweizer Elektroautomarkt | März 2026</p>
+    </div>
+</div>
+
+<script>
+// Sort table
+let sortDirections = {};
+function sortTable(n) {
+    const table = document.getElementById("mainTable");
+    const rows = Array.from(table.tBodies[0].rows);
+    const dir = sortDirections[n] = !sortDirections[n];
+    rows.sort((a, b) => {
+        let x = a.cells[n].textContent.trim();
+        let y = b.cells[n].textContent.trim();
+        let xNum = parseFloat(x.replace(/[^0-9.\-]/g, ''));
+        let yNum = parseFloat(y.replace(/[^0-9.\-]/g, ''));
+        if (!isNaN(xNum) && !isNaN(yNum)) {
+            return dir ? xNum - yNum : yNum - xNum;
+        }
+        return dir ? x.localeCompare(y, 'de') : y.localeCompare(x, 'de');
+    });
+    rows.forEach(row => table.tBodies[0].appendChild(row));
+}
+
+// Filter table
+function filterTable(cls) {
+    const rows = document.querySelectorAll('#tableBody tr');
+    const buttons = document.querySelectorAll('[id^="btn-"]');
+    buttons.forEach(b => { b.classList.remove('filter-active', 'btn-primary'); b.classList.add('btn-outline'); });
+    const activeBtn = document.getElementById('btn-' + cls);
+    activeBtn.classList.add('filter-active', 'btn-primary');
+    activeBtn.classList.remove('btn-outline');
+    rows.forEach(row => {
+        row.style.display = (cls === 'all' || row.dataset.class === cls) ? '' : 'none';
+    });
+}
+
+// Search table
+function searchTable() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const rows = document.querySelectorAll('#tableBody tr');
+    rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(input) ? '' : 'none';
+    });
+}
+
+// Charts
+const rangeCtx = document.getElementById('rangeChart').getContext('2d');
+new Chart(rangeCtx, {
+    type: 'bar',
+    data: {
+        labels: ['MB CLA 250+', 'MB EQS 450+', 'BMW iX xDr50', 'Audi A6 Avant', 'Porsche Taycan 4S', 'Audi Q6 e-tron', 'Hyundai Ioniq 6', 'Opel Grandland', 'BMW i7', 'Tesla MY Max R.'],
+        datasets: [{
+            label: 'Reichweite (km)',
+            data: [740, 660, 610, 580, 570, 565, 555, 550, 545, 535],
+            backgroundColor: ['#10b981','#34d399','#6ee7b7','#a7f3d0','#059669','#047857','#065f46','#064e3b','#0d9488','#14b8a6'],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        indexAxis: 'y', responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, title: { display: true, text: 'km (ADAC Ecotest)' } } }
+    }
+});
+
+const consCtx = document.getElementById('consumptionChart').getContext('2d');
+new Chart(consCtx, {
+    type: 'bar',
+    data: {
+        labels: ['FIAT 500e 24kWh', 'MB CLA 250+', 'Ford Puma Gen-E', 'Dacia Spring', 'Hyundai Inster', 'Kia EV4', 'MINI Aceman SE', 'Suzuki e Vitara', 'Hyundai Ioniq 6', 'Renault 5'],
+        datasets: [{
+            label: 'kWh/100km',
+            data: [13.0, 13.4, 13.7, 14.0, 14.3, 14.7, 15.5, 15.5, 15.5, 15.8],
+            backgroundColor: ['#3b82f6','#60a5fa','#93c5fd','#bfdbfe','#2563eb','#1d4ed8','#1e40af','#1e3a8a','#3b82f6','#60a5fa'],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        indexAxis: 'y', responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, title: { display: true, text: 'kWh / 100 km' } } }
+    }
+});
+</script>
+
+</body>
+</html>
